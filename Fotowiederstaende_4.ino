@@ -27,7 +27,16 @@ delay(700);
 }
 
 void evaluate(){
-
+  if(rotate > 15){
+    rotate();
+  }
+  else if(rotate < -15){
+    rotatenegative();
+  }
+  else if(-5 < rotate < 5){
+    stoprotation();
+    
+  }
 }
 
 void rotate(){
