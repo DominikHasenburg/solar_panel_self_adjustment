@@ -10,6 +10,7 @@ bool adjusting=false;
 float notadjusted=10;
 float adjusted=4;
 float rotation=0.0;
+float prevRotation=0.0;
 float tilt=0.0;
 
 void setup() {
@@ -29,7 +30,6 @@ Serial.println("Device started");
 void loop() {
   // put your main code here, to run repeatedly:
   evaluate();
-  delay(1000);
 }
 
 
@@ -40,7 +40,9 @@ int value2 = analogRead(fresist2);
 rotation= (value1)-(value2);
 
 Serial.println(String(rotation,2));
+  if (abs(rotation)>=abs(prevRotation)){
 
+  }
   if(rotation > notadjusted){
     rotate();
   }
@@ -72,12 +74,9 @@ createpower();
 
 void stoprotation(){
   Serial.println("stopping rotation");
-  adjusting=false;
+  
 }
 void createpower(){
-  if(adjusting==false){
-    adjusting=true;
-    while(adjusting==true){
      for(int i=0;i<=50;i++){
       setZero();
       digitalWrite(fet1,HIGH);
@@ -281,6 +280,7 @@ void createpower(){
       setHigh();
       delayMicroseconds(1);
       digitalWrite(fet1,LOW);
+      delayMicroseconds(2);
       digitalWrite(fet2,HIGH);
       setZero();
       delayMicroseconds(195);
@@ -486,9 +486,8 @@ void createpower(){
       digitalWrite(fet2,LOW);
      }
 
-      evaluate();
-    }
-  }
+    
+    
 }
 
 void setHigh(){
