@@ -40,9 +40,7 @@ int value2 = analogRead(fresist2);
 rotation= (value1)-(value2);
 
 Serial.println(String(rotation,2));
-  if (abs(rotation)>=abs(prevRotation)){
 
-  }
   if(rotation > notadjusted){
     rotate();
   }
